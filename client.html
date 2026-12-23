@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Long Horizon | Mars Colony</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+    <style>
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #080a0d; }
+      body { display: flex; justify-content: center; align-items: center; }
+      #game { display: block; flex: none; width: 100%; height: 100%; max-width: 100%;
+        max-height: 100%; outline: none; touch-action: none; }
+      #status { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem;
+        color: #e6ddd1; background: #080a0de8; font: 16px/1.5 system-ui, sans-serif;
+        white-space: pre-wrap; overflow-wrap: anywhere; }
+      #status.hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" aria-label="Long Horizon game"></canvas>
+    <div id="status" role="status">Loading Long Horizon…</div>
+    <script type="module">
+      let worker;
+      let writing = [];
+      let pending = [];
+      let dropped = 0;
+
+      function logToConsole(level, message) {
+        console[level === 'trace' ? 'debug' : level](message);
+      }
+
+      function consoleOnly(error) {
+        if (worker === null) return;
+        worker?.terminate();
+        worker = null;
+        console.warn('Local log files unavailable', error);
+        for (const { level, message } of [...writing, ...pending]) logToConsole(level, message);
+        writing = [];
+        pending = [];
+      }
+
+      function flush() {
+        if (writing.length || !pending.length) return;
+        writing = pending;
+        pending = [];
+        if (dropped) {
+          writing.push({ timestamp: new Date().toISOString(), level: 'warn',
+            message: 'Dropped log entries while storage was busy: ' + dropped });
+          dropped = 0;
+        }
+        try {
+          worker.postMessage(writing);
+        } catch (error) {
+          consoleOnly(error);
+        }
+      }
+
+      function log(level, message) {
+        message = String(message).replace(/https?:\/\/\S+/gi, '[url]').slice(0, 2048);
+        if (!worker) return logToConsole(level, message);
+        if (pending.length >= 256) {
+          dropped++;
+          return;
+        }
+        pending.push({ timestamp: new Date().toISOString(), level, message });
+        flush();
+      }
+
+      try {
+        worker = new Worker('./log-worker.js');
+        worker.onmessage = ({ data }) => {
+          if (data !== null) return consoleOnly(data);
+          writing = [];
+          flush();
+        };
+        worker.onerror = event => {
+          event.preventDefault();
+          consoleOnly(event.message);
+        };
+        worker.onmessageerror = consoleOnly;
+      } catch (error) {
+        consoleOnly(error);
+      }
+
+      window.addEventListener('aethos-log', ({ detail }) => log(detail.level, detail.message));
+      window.addEventListener('error', event => log('error', event.message));
+      window.addEventListener('unhandledrejection', event => log('error', event.reason));
+      log('info', `Loading Long Horizon, secure=${isSecureContext}, WebGPU=${!!navigator.gpu}, ` +
+        `WebTransport=${!!window.WebTransport}, viewport=${innerWidth}x${innerHeight}, DPR=${devicePixelRatio}`);
+
+      try {
+        const { default: init, run } = await import('./pkg/aethos_client.js');
+        await init();
+        log('info', 'WASM initialized');
+        await run();
+        document.getElementById('game').focus();
+      } catch (error) {
+        log('error', error);
+        console.error(error);
+        const status = document.getElementById('status');
+        status.classList.remove('hidden');
+        status.textContent = `Could not start Long Horizon.\n${error.message ?? error}`;
+      }
+    </script>
+  </body>
+</html>

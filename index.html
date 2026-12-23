@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Long Horizon | Mars Colony</title>
+    <meta name="description" content="Lead a crew of six through 12 shifts on Mars in Long Horizon, a real-time colony management game. Play solo in your browser.">
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+    <link rel="stylesheet" href="./landing.css">
+    <script src="./landing.js" defer></script>
+  </head>
+  <body>
+    <img class="landscape" src="./jezero.webp" alt="" fetchpriority="high">
+    <header>
+      <img class="badge" src="./favicon.png" alt="" width="54" height="54">
+      <nav aria-label="Game information">
+        <button type="button" aria-haspopup="dialog" aria-controls="brief">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 1h10v2h2v2h2v14H3zM5 3v14h10V8h-5V3zm7 0v3h3V5h-2V3zM7 10h6v1.5H7zm0 3h6v1.5H7z"/>
+          </svg>
+          Mission brief
+        </button>
+        <button type="button" aria-haspopup="dialog" aria-controls="guide">
+          <svg viewBox="0 0 24 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M4 3h16v2h2v4h2v8h-5v-2h-2v-2H7v2H5v2H0V9h2V5h2zM6 6v2H4v2h2v2h2v-2h2V8H8V6zm9 3v2h2V9zm3-3v2h2V6z"/>
+          </svg>
+          How to play
+        </button>
+      </nav>
+    </header>
+    <main>
+      <h1><img src="./wordmark.png" alt="Long Horizon — Mars Colony"></h1>
+      <p>Lead a crew of six on Mars. Keep your colony alive for 12 shifts until relief arrives from Earth.</p>
+      <button type="button" id="play" aria-haspopup="dialog" aria-controls="client">
+        <svg viewBox="0 0 18 21" aria-hidden="true">
+          <path d="M0 0h3v2h3v2h3v2h3v2h3v2h3v1h-3v2h-3v2H9v2H6v2H3v2H0z"/>
+        </svg>
+        Play offline
+      </button>
+    </main>
+    <footer>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill-rule="evenodd" d="M9 0h2v3h4v2h2v4h3v2h-3v4h-2v2h-4v3H9v-3H5v-2H3v-4H0V9h3V5h2V3h4zM5 5v10h10V5zm3 3h4v4H8z"/>
+      </svg>
+      Jezero Crater, Mars
+      <span class="rule"></span>
+      <span class="coordinates">18°26′ N &nbsp;77°27′ E</span>
+    </footer>
+
+    <dialog id="brief" aria-labelledby="brief-title">
+      <form method="dialog" class="bar">
+        <h2 id="brief-title">Mission brief</h2>
+        <button aria-label="Close mission brief">×</button>
+      </form>
+      <p>It’s midnight in Jezero Crater. Two crew members need assignments, the greenhouse is short on food, and the solar array can barely keep the habitat warm.</p>
+      <p>As governor, you have <strong>12 one-minute shifts</strong> to get your crew through four Martian days. Meet every shift’s demand for oxygen, food and power until the relief ship lands.</p>
+      <p>Watch for dust storms. They cut solar output to a third, and a shipment from Earth takes three shifts to arrive.</p>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <form method="dialog" class="bar">
+        <h2 id="guide-title">How to play</h2>
+        <button aria-label="Close guide">×</button>
+      </form>
+      <p>Choose <strong>Play offline</strong>, then <strong>Singleplayer</strong> to start a fresh colony. No account required.</p>
+      <p><strong>Assign crew.</strong> Select a building to assign or release workers. Start with the oxygen plant and greenhouse.</p>
+      <p><strong>Expand.</strong> Select empty ground, choose Build, then place a facility on a green plot. Staffed facilities next to a habitat produce more.</p>
+      <p><strong>Manage shortages.</strong> Select empty ground to order freight or call an emergency shift. Keep unrest below 100% to prevent a revolt.</p>
+    </dialog>
+    <dialog id="client" aria-labelledby="client-title">
+      <div class="screen">
+        <div class="bar">
+          <h2 id="client-title">Long Horizon · Offline</h2>
+          <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M1 1h7v2H3v5H1zm18 0v7h-2V3h-5V1zM1 19v-7h2v5h5v2zm18 0h-7v-2h5v-5h2z"/>
+            </svg>
+          </button>
+          <button id="exit" aria-label="Close game" title="Close game">×</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="confirm-exit" aria-labelledby="exit-title">
+      <h2 id="exit-title">Close game?</h2>
+      <p>Closing the game discards your current mission.</p>
+      <form method="dialog">
+        <button autofocus>Keep playing</button>
+        <button value="exit">Close game</button>
+      </form>
+    </dialog>
+  </body>
+</html>
