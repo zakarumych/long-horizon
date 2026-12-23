@@ -2,7 +2,7 @@ const client = document.querySelector('#client');
 const screenPanel = client.querySelector('.screen');
 const frame = document.createElement('iframe');
 frame.title = 'Long Horizon offline game';
-frame.src = './client.html#offline';
+frame.src = './client.html';
 const fullscreen = document.querySelector('#fullscreen');
 const confirmExit = document.querySelector('#confirm-exit');
 

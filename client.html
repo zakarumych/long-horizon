@@ -98,7 +98,7 @@
         const { default: init, run } = await import('./pkg/aethos_client.js');
         await init();
         log('info', 'WASM initialized');
-        await run();
+        await run('offline');
         document.getElementById('game').focus();
       } catch (error) {
         log('error', error);
