@@ -89,6 +89,12 @@
         `WebTransport=${!!window.WebTransport}, viewport=${innerWidth}x${innerHeight}, DPR=${devicePixelRatio}`);
 
       try {
+        if (!isSecureContext) {
+          throw new Error('WebGPU requires a secure page. Open the game over HTTPS or on localhost.');
+        }
+        if (!navigator.gpu) {
+          throw new Error('Long Horizon needs WebGPU, which is unavailable in this browser.\nTry Chrome on Android or a desktop browser with WebGPU enabled.');
+        }
         const { default: init, run } = await import('./pkg/aethos_client.js');
         await init();
         log('info', 'WASM initialized');
