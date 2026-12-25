@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Long Horizon | Mars Colony</title>
-    <meta name="description" content="Build a settlement on Mars and keep your growing crew alive in Long Horizon, an open-ended colony management game. Play solo in your browser.">
+    <meta name="description" content="Play Long Horizon, a real-time Mars colony game. Plan one-minute shifts, grow food and order supplies from Earth to keep your crew alive.">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
     <link rel="stylesheet" href="./landing.css">
     <script src="./landing.js" defer></script>
@@ -30,13 +30,14 @@
     </header>
     <main>
       <h1><img src="./wordmark.png" alt="Long Horizon — Mars Colony"></h1>
-      <p>Start with six people on Mars. Grow your colony, weather dust storms and see how long you can survive.</p>
-      <button type="button" id="play" aria-haspopup="dialog" aria-controls="client">
+      <p>Run a Mars colony in real time. Each shift lasts one minute. Assign your crew, store power for the night and order supplies from Earth.</p>
+      <button type="button" id="play" disabled aria-describedby="play-status" aria-haspopup="dialog" aria-controls="client">
         <svg viewBox="0 0 18 21" aria-hidden="true">
           <path d="M0 0h3v2h3v2h3v2h3v2h3v2h3v1h-3v2h-3v2H9v2H6v2H3v2H0z"/>
         </svg>
         Play offline
       </button>
+      <p id="play-status" role="status"><noscript>Enable JavaScript to play Long Horizon.</noscript></p>
     </main>
     <footer>
       <svg viewBox="0 0 20 20" aria-hidden="true">
