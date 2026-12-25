@@ -10,16 +10,27 @@
       body { display: flex; justify-content: center; align-items: center; }
       #game { display: block; flex: none; width: 100%; height: 100%; max-width: 100%;
         max-height: 100%; outline: none; touch-action: none; }
-      #status { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem;
+      #status { position: fixed; inset: 0; display: grid; place-content: safe center;
+        padding: 2rem 2rem 5rem; overflow: auto;
         color: #e6ddd1; background: #080a0de8; font: 16px/1.5 system-ui, sans-serif;
         white-space: pre-wrap; overflow-wrap: anywhere; }
-      #status.hidden { display: none; }
+      #return { position: fixed; bottom: 1.25rem; padding: .75rem 1.25rem; border-radius: 4px;
+        color: #0a0b24; background: #95f3ce; font: bold 1rem system-ui, sans-serif; text-decoration: none; }
+      #status.hidden, #status.hidden + #return { display: none; }
     </style>
   </head>
   <body>
     <canvas id="game" tabindex="0" aria-label="Long Horizon game"></canvas>
     <div id="status" role="status">Loading Long Horizon…</div>
+    <a id="return" href="./">Return to site</a>
     <script type="module">
+      if (window.frameElement) {
+        document.getElementById('return').onclick = event => {
+          event.preventDefault();
+          window.frameElement.dispatchEvent(new CustomEvent('aethos-close'));
+        };
+      }
+
       let worker;
       let writing = [];
       let pending = [];

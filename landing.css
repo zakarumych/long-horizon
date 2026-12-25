@@ -56,7 +56,6 @@ button {
   font: bold 1rem/1.25 var(--mono);
   cursor: pointer;
 }
-button[hidden] { display: none; }
 button:hover { color: var(--mint); }
 button:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 svg {
@@ -153,28 +152,23 @@ dialog p:last-child { margin-bottom: 0; }
 h2 { color: var(--mint); font: bold 1.35rem var(--mono); }
 .bar h2 { margin-right: auto; }
 .bar button { width: 44px; font-size: 1.75rem; }
-.bar svg { height: 20px; fill: currentColor; }
 #confirm-exit form { justify-content: space-between; gap: 1rem; }
 #confirm-exit button:first-child { color: var(--mint); }
 #client {
-  width: 96vw;
-  height: 94dvh;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
   padding: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
   max-width: none;
   max-height: none;
 }
-.screen {
+iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--ink);
-}
-#client h2 { font-size: 1rem; margin-left: 1rem; }
-iframe {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
   border: 0;
   background: #080a0d;
 }
@@ -203,7 +197,6 @@ iframe {
   #play { margin: auto; padding: .72em 1.3em; }
   footer { font-size: clamp(.625rem, 2vw, .8rem); letter-spacing: .06em; }
   .rule { margin: 0; }
-  #client { width: 100vw; height: 100dvh; border: 0; }
 }
 @media (max-width: 480px) {
   .coordinates, nav svg { display: none; }
@@ -220,7 +213,6 @@ iframe {
   main { padding-block: .6rem 1.2rem; }
   main p { font-size: 1rem; margin: .5rem 0 1rem; }
   #play { font-size: 1.0625rem; padding: .7em 1em; }
-  #client { width: 100vw; height: 100dvh; border: 0; }
 }
 @media (max-height: 375px) and (orientation: landscape) {
   body { padding-block: .3rem; }

@@ -1,9 +1,8 @@
 const client = document.querySelector('#client');
-const screenPanel = client.querySelector('.screen');
 const frame = document.createElement('iframe');
-frame.title = 'Long Horizon offline game';
+frame.title = client.getAttribute('aria-label');
+frame.allowFullscreen = true;
 frame.src = './client.html';
-const fullscreen = document.querySelector('#fullscreen');
 const confirmExit = document.querySelector('#confirm-exit');
 const play = document.querySelector('#play');
 const playStatus = document.querySelector('#play-status');
@@ -45,37 +44,35 @@ for (const button of document.querySelectorAll('nav button')) {
 
 play.onclick = () => {
   client.showModal();
-  screenPanel.append(frame);
+  client.append(frame);
   frame.focus();
 };
 
-fullscreen.hidden = !document.fullscreenEnabled;
-fullscreen.onclick = async () => {
-  if (document.fullscreenElement) await document.exitFullscreen();
-  else await screenPanel.requestFullscreen();
-  frame.focus();
-};
-document.onfullscreenchange = () => {
-  fullscreen.title = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
-  fullscreen.setAttribute('aria-label', fullscreen.title);
-};
-
-function askToExit() {
+async function askToExit() {
+  if (document.fullscreenElement) {
+    try {
+      await document.exitFullscreen();
+    } catch (error) {
+      console.warn('Could not exit fullscreen', error);
+    }
+  }
+  if (!client.open || confirmExit.open) return;
   confirmExit.returnValue = '';
   confirmExit.showModal();
 }
 
-document.querySelector('#exit').onclick = askToExit;
+frame.addEventListener('aethos-close', askToExit);
 client.oncancel = event => {
   event.preventDefault();
   askToExit();
 };
 confirmExit.onclose = () => {
   if (confirmExit.returnValue === 'exit') {
-    if (document.fullscreenElement) document.exitFullscreen();
     client.close();
     frame.remove();
+    play.focus();
   } else {
     frame.focus();
+    frame.contentDocument?.activeElement?.focus();
   }
 };
