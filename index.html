@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Long Horizon | Mars Colony</title>
-    <meta name="description" content="Build a settlement on Mars and keep six crew members alive in Long Horizon, an open-ended colony management game. Play solo in your browser.">
+    <meta name="description" content="Build a settlement on Mars and keep your growing crew alive in Long Horizon, an open-ended colony management game. Play solo in your browser.">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
     <link rel="stylesheet" href="./landing.css">
     <script src="./landing.js" defer></script>
@@ -30,7 +30,7 @@
     </header>
     <main>
       <h1><img src="./wordmark.png" alt="Long Horizon — Mars Colony"></h1>
-      <p>Lead a crew of six on Mars. Build your colony, weather dust storms and see how long you can survive.</p>
+      <p>Start with six people on Mars. Grow your colony, weather dust storms and see how long you can survive.</p>
       <button type="button" id="play" aria-haspopup="dialog" aria-controls="client">
         <svg viewBox="0 0 18 21" aria-hidden="true">
           <path d="M0 0h3v2h3v2h3v2h3v2h3v2h3v1h-3v2h-3v2H9v2H6v2H3v2H0z"/>
@@ -52,9 +52,9 @@
         <h2 id="brief-title">Mission brief</h2>
         <button aria-label="Close mission brief">×</button>
       </form>
-      <p>It’s midnight in Jezero Crater. Two crew members need assignments, the greenhouse is short on food, and the solar array can barely keep the habitat warm.</p>
-      <p>Each shift lasts <strong>one minute</strong>. Keep your crew supplied with oxygen, food and power. As long as you meet their needs and prevent a revolt, you can keep expanding.</p>
-      <p>Watch for dust storms. They cut solar output to a third, and a shipment from Earth takes three shifts to arrive.</p>
+      <p>It’s midnight in Jezero Crater. All six crew members are resting. Your colony relies on stored power and oxygen until sunrise.</p>
+      <p>Each shift lasts <strong>one minute</strong>. Keep your crew supplied with oxygen, water, food and power. As long as you meet their needs and prevent a revolt, you can keep expanding.</p>
+      <p>Dust storms cut solar power and oxygen production. Plan ahead for water and tech parts. Ships from Earth take one to eight weeks to arrive. Each week lasts 21 minutes.</p>
     </dialog>
     <dialog id="guide" aria-labelledby="guide-title">
       <form method="dialog" class="bar">
@@ -62,9 +62,13 @@
         <button aria-label="Close guide">×</button>
       </form>
       <p>Choose <strong>Play offline</strong>, then <strong>Singleplayer</strong> to start a fresh colony. No account required.</p>
-      <p><strong>Assign crew.</strong> Select a building to assign or release workers. Start with the oxygen plant and greenhouse.</p>
-      <p><strong>Expand.</strong> Select empty ground, choose Build, then place a facility on a green plot. Staffed facilities next to a habitat produce more.</p>
-      <p><strong>Manage shortages.</strong> Select empty ground to order freight or call an emergency shift. Keep unrest below 100% to prevent a revolt.</p>
+      <p><strong>Explore the map.</strong> Drag or swipe the ground to move the view. You can also hold the pointer at the edge of the game area to scroll.</p>
+      <p><strong>Assign crew.</strong> Select a building to assign or release workers for the current shift. Shifts start at midnight, 08:00 and 16:00. Assignments repeat weekly. Try staffing the greenhouse and solar array first.</p>
+      <p><strong>Plan the week.</strong> Select a person in Work shifts, then choose a shift to pick a workplace or Rest. Point at a workplace to find it on the map. To staff a building, open its Schedule and select a shift. Checking a worker moves them from any other job that shift. Uncheck them to give them time off.</p>
+      <p><strong>Store power.</strong> Solar arrays produce the most at noon. Every building draws power all night, so save enough for sunrise.</p>
+      <p><strong>Expand.</strong> Miners collect minerals, rare minerals and a little water each shift. Combine the minerals with tech parts from Earth. Select empty ground, choose Build, then place a facility on a green plot. Staffed facilities next to a habitat produce more.</p>
+      <p><strong>Order freight.</strong> Choose a ship and load crates. Faster flights cost more fuel. The autonomous freighter can carry nuclear fuel. The crewed transport brings two crew members and anyone you send in hibernation pods. Check Inbound to track your ships.</p>
+      <p><strong>Plan rest.</strong> Check Work shifts for fatigue and happiness. Exhausted workers skip a shift. If five people fall below 50% happiness, the crew revolts.</p>
     </dialog>
     <dialog id="client" aria-labelledby="client-title">
       <div class="screen">
